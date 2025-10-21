@@ -1,33 +1,25 @@
-cat > Main.java <<'EOF'
 public class Main {
 
-    // м13
+    // метод: найти все машины нужной марки
     static Car[] getCarByBrand(Car[] cars, String brand) {
         int count = 0;
-        for (Car car : cars)
-            if (car.brand.equalsIgnoreCase(brand)) count++;
-
+        for (Car c : cars) if (c.brand.equalsIgnoreCase(brand)) count++;
         Car[] result = new Car[count];
         int i = 0;
-        for (Car car : cars)
-            if (car.brand.equalsIgnoreCase(brand)) result[i++] = car;
-
+        for (Car c : cars) if (c.brand.equalsIgnoreCase(brand)) result[i++] = c;
         return result;
     }
 
-    // м16
+    // метод: найти все машины указанной марки, которые эксплуатируются больше N лет
     static Car[] getCarByBrandAndYearOperational(Car[] cars, String brand, int years) {
         int currentYear = 2025;
         int count = 0;
-        for (Car car : cars)
-            if (car.brand.equalsIgnoreCase(brand) && (currentYear - car.year) > years) count++;
-
+        for (Car c : cars)
+            if (c.brand.equalsIgnoreCase(brand) && (currentYear - c.year) > years) count++;
         Car[] result = new Car[count];
         int i = 0;
-        for (Car car : cars)
-            if (car.brand.equalsIgnoreCase(brand) && (currentYear - car.year) > years)
-                result[i++] = car;
-
+        for (Car c : cars)
+            if (c.brand.equalsIgnoreCase(brand) && (currentYear - c.year) > years) result[i++] = c;
         return result;
     }
 
@@ -40,12 +32,14 @@ public class Main {
             new Car(5, "Toyota", "Corolla", 2010, "Красный", 6000.0, "K007KK77")
         };
 
-        System.out.println("=== Все машины Toyota ===");
-        for (Car c : getCarByBrand(cars, "Toyota")) System.out.println(c);
+        System.out.println("=== Все машины марки Toyota ===");
+        for (Car c : getCarByBrand(cars, "Toyota")) {
+            System.out.println(c);
+        }
 
-        System.out.println("\n=== Toyota старше 7 лет ===");
-        for (Car c : getCarByBrandAndYearOperational(cars, "Toyota", 7)) System.out.println(c);
+        System.out.println("\n=== Toyota старше 7 лет (> 7 лет) ===");
+        for (Car c : getCarByBrandAndYearOperational(cars, "Toyota", 7)) {
+            System.out.println(c);
+        }
     }
 }
-
-

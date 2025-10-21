@@ -1,4 +1,3 @@
-cat > Car.java <<'EOF'
 public class Car {
     int id;
     String brand, model, color, regNumber;
@@ -17,8 +16,6 @@ public class Car {
 
     @Override
     public String toString() {
-        return brand + " " + model + " (" + year + "), " + color + ", " + price + "₽, " + regNumber;
+        return brand + " " + model + " (" + year + ")";
     }
 }
-EOF
-
